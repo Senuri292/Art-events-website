@@ -1,5 +1,5 @@
 {/* footer */}
-      
+import Link from "next/link";
 
 const Footer = () => {
   return (
@@ -18,10 +18,10 @@ const Footer = () => {
           <div>
             <h4 className="text-lg font-semibold mb-2">Quick Links</h4>
             <ul className="space-y-1 text-sm">
-              <li><a href="/" className="hover:underline">HOME</a></li>
-              <li><a href="/about" className="hover:underline">ABOUT US</a></li>
-              <li><a href="/gallery" className="hover:underline">GALLERY</a></li>
-              <li><a href="/contact" className="hover:underline">CONTACT</a></li>
+              <li><Link href="/" className="hover:underline">HOME</Link></li>
+              <li><Link href="/about" className="hover:underline">ABOUT US</Link></li>
+              <li><Link href="/gallery" className="hover:underline">GALLERY</Link></li>
+              <li><Link href="/contact" className="hover:underline">CONTACT</Link></li>
             </ul>
           </div>
 

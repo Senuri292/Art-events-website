@@ -4,7 +4,7 @@ import Link from "next/link";
 
 {/* Navbar */}
 const Navbar = () => {
-    const [current, setCurrent] = useState(0);
+    //const [current, setCurrent] = useState(0);
     const [showMenu, setShowMenu] = useState(false);
     const [isClient, setIsClient] = useState(false); 
     const [isMobile, setIsMobile] = useState(false);
@@ -33,10 +33,10 @@ const Navbar = () => {
           </Link>
           <h2 className="text-cyan-800 text-xl font-bold justify-center"></h2>
           <div className="hidden md:flex space-x-20 text-white font-bold">
-            <a href="/">HOME</a>
-            <a href="/about">ABOUT US</a>
-            <a href="/gallery">GALLERY</a>
-            <a href="/contact">CONTACT</a>
+            <Link href="/">HOME</Link>
+            <Link href="/about">ABOUT US</Link>
+            <Link href="/gallery">GALLERY</Link>
+            <Link href="/contact">CONTACT</Link>
           </div>
         </div>
 
