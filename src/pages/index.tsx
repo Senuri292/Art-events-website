@@ -20,14 +20,15 @@ export default function Home() {
   
   const [current, setCurrent] = useState(0);
   //const [showMenu, setShowMenu] = useState(false);
-  const [isClient, setIsClient] = useState(false); 
+  //const [isClient, setIsClient] = useState(false); 
   const [isMobile, setIsMobile] = useState(false);
 
   const images = isMobile ? mImages : dImages;
-
+  {/*
   useEffect(() => {
     setIsClient(true); 
   }, []);
+  */}
 
   // Detect mobile screen
   useEffect(() => {
@@ -47,7 +48,7 @@ export default function Home() {
     }, 4000);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [images.length]);
 
   return (
     <main className="font-sans">
