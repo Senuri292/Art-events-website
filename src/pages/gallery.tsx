@@ -14,7 +14,7 @@ import {
 import { AuroraBackground } from "@/components/ui/aurora-background";
 import Head from "next/head";
 import Link from "next/link";
-import Image from "next/image";
+
 
 const IMAGES_1 = [
   "https://scontent.fcmb1-2.fna.fbcdn.net/v/t39.30808-6/493900928_1232798465515606_8426887743098516091_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeFM1YewinVp_mqyMDLSSluzqjKZxVj_v5uqMpnFWP-_m7yNYBJv33j3O-yptjPhNIe2Due7bZIP2Xj_A0KSh4Dp&_nc_ohc=iGOVQklYxMkQ7kNvwECluhq&_nc_oc=AdlG892Kd4XVgPce_DVjcVoCFj7nlDnDDag3KD0rqSdV6ds7SUzYAna6nsVIzBMt9io&_nc_zt=23&_nc_ht=scontent.fcmb1-2.fna&_nc_gid=MsxAYuocTjraFIwgB3Uy0w&oh=00_AfTqQHkmVcWjCcsSipHE7pgMFlkXNP85BKGCC1xBC_P_Yg&oe=68740C30",
@@ -84,7 +84,7 @@ export default function GalleryPage() {
           <GalleryContainer>
             <GalleryCol yRange={["-10%", "2%"]} className="md:-mt-2">
               {IMAGES_1.map((url, idx) => (
-                <Image
+                <img
                   key={idx}
                   src={url}
                   alt="gallery item"
@@ -94,7 +94,7 @@ export default function GalleryPage() {
             </GalleryCol>
             <GalleryCol className="mt-8 md:mt-[-50%]" yRange={["15%", "5%"]}>
               {IMAGES_2.map((url, idx) => (
-                <Image
+                <img
                   key={idx}
                   src={url}
                   alt="gallery item"
@@ -104,7 +104,7 @@ export default function GalleryPage() {
             </GalleryCol>
             <GalleryCol yRange={["-10%", "2%"]} className="md:-mt-2">
               {IMAGES_3.map((url, idx) => (
-                <Image
+                <img
                   key={idx}
                   src={url}
                   alt="gallery item"
