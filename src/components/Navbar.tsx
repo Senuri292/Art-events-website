@@ -71,10 +71,10 @@ const Navbar = () => {
 
                 {/* Menu Links */}
                 <div className="flex flex-col items-end px-6 py-20 space-y-6 text-right text-cyan-500 font-bold text-lg">
-                  <a href="/">HOME</a>
-                  <a href="/about">ABOUT US</a>
-                  <a href="/gallery">GALLERY</a>
-                  <a href="/contact">CONTACT</a>
+                  <Link href="/">HOME</Link>
+                  <Link href="/about">ABOUT US</Link>
+                  <Link href="/gallery">GALLERY</Link>
+                  <Link href="/contact">CONTACT</Link>
                 </div>
               </div>
              </>
