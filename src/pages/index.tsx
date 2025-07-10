@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import React from "react";
 import { AuroraBackground } from "@/components/ui/aurora-background";
 import Head from "next/head";
+import Link from "next/link";
 
 const cardVariants = {
   hidden: { opacity: 0, y: 50 },
@@ -18,7 +19,7 @@ export default function Home() {
   const mImages = ['/bgm4.jpg', '/bgm2.jpg', '/bgm3.jpg', '/bgm1.jpg', '/bgm5.jpg'];
   
   const [current, setCurrent] = useState(0);
-  const [showMenu, setShowMenu] = useState(false);
+  //const [showMenu, setShowMenu] = useState(false);
   const [isClient, setIsClient] = useState(false); 
   const [isMobile, setIsMobile] = useState(false);
 
@@ -110,9 +111,9 @@ export default function Home() {
               </div>
               <h3 className="text-white mt-4 text-xl font-semibold mb-7">WEDDINGS</h3>
               {/*<p className="mt-2 text-sm text-gray-600">We can change your dream day.</p>*/}
-              <a href="/weddings" className="mt-5 mb-5 mx-5 px-4 py-3 border border-cyan-300 text-cyan-300 rounded-full hover:bg-cyan-800 hover:text-white transition active:bg-cyan-500 active:text-white focus:bg-cyan-400 focus:text-white">
+              <Link href="/weddings" className="mt-5 mb-5 mx-5 px-4 py-3 border border-cyan-300 text-cyan-300 rounded-full hover:bg-cyan-800 hover:text-white transition active:bg-cyan-500 active:text-white focus:bg-cyan-400 focus:text-white">
                 See Collections
-              </a>
+              </Link>
             </motion.div>
 
 
@@ -131,9 +132,9 @@ export default function Home() {
                 </div>
                 <h3 className="text-white mt-4 text-xl font-semibold mb-7">BIRTHDAYS</h3>
                 {/*<p className="mt-2 text-sm text-gray-600">Quis blandit turpis cursus in. Vitae semper quis lectus nulla.</p>*/}
-                <a href="/bdays" className="mt-4 mx-5 px-4 py-3 border border-cyan-300 text-cyan-300 rounded-full hover:bg-cyan-800 hover:text-white transition active:bg-cyan-500 active:text-white focus:bg-cyan-400 focus:text-white">
+                <Link href="/bdays" className="mt-4 mx-5 px-4 py-3 border border-cyan-300 text-cyan-300 rounded-full hover:bg-cyan-800 hover:text-white transition active:bg-cyan-500 active:text-white focus:bg-cyan-400 focus:text-white">
                   See Collections
-                </a>
+                </Link>
             </motion.div>
             
 
@@ -152,9 +153,9 @@ export default function Home() {
               </div>
               <h3 className="text-white mt-4 text-xl font-semibold mb-7">WOOD ARTS</h3>
               {/*<p className="mt-2 text-sm text-gray-600">Quis blandit turpis cursus in. Vitae semper quis lectus nulla.</p>*/}
-              <a href="/woodarts" className="mt-4 mx-5 px-4 py-3 border border-cyan-300 text-cyan-300 rounded-full hover:bg-cyan-800 hover:text-white transition active:bg-cyan-500 active:text-white focus:bg-cyan-400 focus:text-white">
+              <Link href="/woodarts" className="mt-4 mx-5 px-4 py-3 border border-cyan-300 text-cyan-300 rounded-full hover:bg-cyan-800 hover:text-white transition active:bg-cyan-500 active:text-white focus:bg-cyan-400 focus:text-white">
                 See Collections
-              </a>
+              </Link>
             </motion.div>
           </div>
         </section>

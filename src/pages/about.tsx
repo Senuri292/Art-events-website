@@ -2,7 +2,7 @@ import Head from "next/head";
 import Image from "next/image";
 import AchievementsBar from "@/components/ui/AchievementsBar";
 import { AuroraBackground } from "@/components/ui/aurora-background";
-import { useEffect, useState } from 'react';
+import { useEffect} from 'react';
 import AOS from "aos";
 import "aos/dist/aos.css";
 import Link from "next/link";

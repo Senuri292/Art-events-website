@@ -13,6 +13,7 @@ import {
 
 import { AuroraBackground } from "@/components/ui/aurora-background";
 import Head from "next/head";
+import Link from "next/link";
 
 const IMAGES_1 = [
   "https://scontent.fcmb1-2.fna.fbcdn.net/v/t39.30808-6/493900928_1232798465515606_8426887743098516091_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeFM1YewinVp_mqyMDLSSluzqjKZxVj_v5uqMpnFWP-_m7yNYBJv33j3O-yptjPhNIe2Due7bZIP2Xj_A0KSh4Dp&_nc_ohc=iGOVQklYxMkQ7kNvwECluhq&_nc_oc=AdlG892Kd4XVgPce_DVjcVoCFj7nlDnDDag3KD0rqSdV6ds7SUzYAna6nsVIzBMt9io&_nc_zt=23&_nc_ht=scontent.fcmb1-2.fna&_nc_gid=MsxAYuocTjraFIwgB3Uy0w&oh=00_AfTqQHkmVcWjCcsSipHE7pgMFlkXNP85BKGCC1xBC_P_Yg&oe=68740C30",
@@ -56,15 +57,15 @@ export default function GalleryPage() {
           </p>
         </ContainerAnimated>
         <div className="pt-5">
-          <a href="/weddings" className="mt-4 mx-5 px-4 py-3 border border-cyan-300 text-cyan-300 rounded-full hover:bg-cyan-800 hover:text-white transition active:bg-cyan-500 active:text-white focus:bg-cyan-400 focus:text-white">
+          <Link href="/weddings" className="mt-4 mx-5 px-4 py-3 border border-cyan-300 text-cyan-300 rounded-full hover:bg-cyan-800 hover:text-white transition active:bg-cyan-500 active:text-white focus:bg-cyan-400 focus:text-white">
             Weddings
-          </a>
-          <a href="/bdays" className="mt-4 mx-5 px-4 py-3 border border-cyan-300 text-cyan-300 rounded-full hover:bg-cyan-800 hover:text-white transition active:bg-cyan-500 active:text-white focus:bg-cyan-400 focus:text-white">
+          </Link>
+          <Link href="/bdays" className="mt-4 mx-5 px-4 py-3 border border-cyan-300 text-cyan-300 rounded-full hover:bg-cyan-800 hover:text-white transition active:bg-cyan-500 active:text-white focus:bg-cyan-400 focus:text-white">
               Birthdays
-          </a>
-          <a href="/woodarts" className="mt-4 mx-5 px-4 py-3 border border-cyan-300 text-cyan-300 rounded-full hover:bg-cyan-800 hover:text-white transition active:bg-cyan-500 active:text-white focus:bg-cyan-400 focus:text-white">
+          </Link>
+          <Link href="/woodarts" className="mt-4 mx-5 px-4 py-3 border border-cyan-300 text-cyan-300 rounded-full hover:bg-cyan-800 hover:text-white transition active:bg-cyan-500 active:text-white focus:bg-cyan-400 focus:text-white">
               Woodart
-          </a>
+          </Link>
         </div>
       </ContainerStagger>
 
