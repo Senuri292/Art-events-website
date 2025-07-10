@@ -8,12 +8,13 @@ const Navbar = () => {
     const [showMenu, setShowMenu] = useState(false);
     const [isClient, setIsClient] = useState(false); 
     const [isMobile, setIsMobile] = useState(false);
-    
+  
+   
     // Detect mobile screen
       useEffect(() => {
   // Detect client rendering
   setIsClient(true);
-
+  
   // Detect mobile screen
   const handleResize = () => {
     setIsMobile(window.innerWidth <= 768);
@@ -24,6 +25,7 @@ const Navbar = () => {
 
   return () => window.removeEventListener("resize", handleResize);
 }, []);
+
 
   return (
     <nav>
@@ -41,7 +43,7 @@ const Navbar = () => {
         </div>
 
           {/* Mobile Menu Button (top-right ☰ icon) */}
-          {isClient && !showMenu && (
+          {isClient && isMobile && !showMenu && (
           <button
             className="md:hidden text-cyan-500 text-2xl z-50 fixed top-6 right-6"
             onClick={() => setShowMenu(true)}
