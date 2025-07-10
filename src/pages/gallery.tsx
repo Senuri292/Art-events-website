@@ -51,7 +51,7 @@ export default function GalleryPage() {
           </h1>
         </ContainerAnimated>
         <ContainerAnimated className="my-4">
-          <p className="leading-normal tracking-tight text-muted-foreground text-2xl text-white">
+          <p className="leading-normal tracking-tight text-muted-foreground md:text-2xl text-center text-white px-7">
             Adventure in Art
             <br />
            “ඔබත් එන්න ඇයත්  එක්ක අපේ මල් කොදෙව්වට, ඒ සිහින දිනය මලින් සරසන්නට...”
