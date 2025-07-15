@@ -1,4 +1,4 @@
-# 🌸 Art Events Gallery | අArt Events
+# 🌸 Art Events Website | අArt Events
 
 A minimal, animated website for showcasing creative event decor — including Weddings, Birthdays, and Woodart — built with **Next.js**, **Tailwind CSS**, and **Framer Motion**.
 
