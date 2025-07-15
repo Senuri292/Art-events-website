@@ -2,6 +2,8 @@
 
 A minimal, animated website for showcasing creative event decor — including Weddings, Birthdays, and Woodart — built with **Next.js**, **Tailwind CSS**, and **Framer Motion**.
 
+visit site - https://art-events-website-bgty.vercel.app/
+
 ## 🌟 Features
 
 - 📸 Smooth animated photo gallery
