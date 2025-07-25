@@ -1,8 +1,44 @@
 // pages/contact.tsx
 import React from "react";
 import Head from "next/head";
+import { useState } from 'react';
 
 export default function ContactPage() {
+  const [status, setStatus] = useState('');
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+
+    const data = {
+      name: (form.elements.namedItem('name') as HTMLInputElement)?.value,
+      email: form.email.value,
+      eventType: form.eventType.value,
+      eventDate: form.eventDate.value,
+      message: form.message.value,
+    };
+
+    try {
+      const response = await fetch('https://formspree.io/f/xldnyyog', {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data),
+      });
+
+      if (response.ok) {
+        setStatus('Message sent!');
+        form.reset();
+      } else {
+        setStatus('Oops! Something went wrong.');
+      }
+    } catch (err) {
+      setStatus('Error sending message.');
+    }
+  };
+
   return (
     <>
       <Head>
@@ -15,41 +51,78 @@ export default function ContactPage() {
 
         {/* Contact Form */}
         <div className="grid md:grid-cols-2 gap-10">
-          <form action="https://formspree.io/f/xldnyyog"
-                method="POST"
-                className="space-y-4 bg-black p-6 rounded-xl backdrop-blur border border-cyan-300">
-            <div>
-              <label className="block text-sm mb-1">Name</label>
-              <input type="text" placeholder="Your name" className="w-full p-2 rounded bg-white/20 text-cyan-300" />
-            </div>
-            <div>
-              <label className="block text-sm mb-1">Email</label>
-              <input type="email" placeholder="Your email" className="w-full p-2 rounded bg-white/20 text-cyan-300" />
-            </div>
-            <div>
-              <label className="block text-sm mb-1">Event Type</label>
-              <select className="w-full p-2 rounded bg-white/20 text-cyan-800">
-                <option>Wedding</option>
-                <option>Birthday</option>
-                <option>Wood Art</option>
-                <option>Other</option>
-              </select>
-            </div>
-            <div>
-              <label className="block text-sm mb-1">Date of the event</label>
-              <input type="date" className="w-full p-2 rounded bg-white/20 text-cyan-800" />
-            </div>
-            <div>
-              <label className="block text-sm mb-1">Message</label>
-              <textarea rows={4} placeholder="Type your message..." className="w-full p-2 rounded bg-white/20 text-cyan-300" />
-            </div>
-            <button
-              type="submit"
-              className="block mx-auto mt-4 mx-5 px-4 py-3 border border-cyan-300 text-cyan-300 rounded-full hover:bg-cyan-800 hover:text-white transition active:bg-cyan-500 active:text-white focus:bg-cyan-400 focus:text-white"
-            >
-              Send Message
-            </button>
-          </form>
+          <form
+      onSubmit={handleSubmit}
+      className="space-y-4 bg-black p-6 rounded-xl backdrop-blur border border-cyan-300"
+    >
+      <div>
+        <label className="block text-sm mb-1 text-cyan-200">Name</label>
+        <input
+          name="name"
+          type="text"
+          placeholder="Your name"
+          className="w-full p-2 rounded bg-white/20 text-cyan-300"
+          required
+        />
+      </div>
+
+      <div>
+        <label className="block text-sm mb-1 text-cyan-200">Email</label>
+        <input
+          name="email"
+          type="email"
+          placeholder="Your email"
+          className="w-full p-2 rounded bg-white/20 text-cyan-300"
+          required
+        />
+      </div>
+
+      <div>
+        <label className="block text-sm mb-1 text-cyan-200">Event Type</label>
+        <select
+          name="eventType"
+          className="w-full p-2 rounded bg-white/20 text-cyan-800"
+          required
+        >
+          <option value="Wedding">Wedding</option>
+          <option value="Birthday">Birthday</option>
+          <option value="Wood Art">Wood Art</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div>
+        <label className="block text-sm mb-1 text-cyan-200">Date of the Event</label>
+        <input
+          name="eventDate"
+          type="date"
+          className="w-full p-2 rounded bg-white/20 text-cyan-800"
+          required
+        />
+      </div>
+
+      <div>
+        <label className="block text-sm mb-1 text-cyan-200">Message</label>
+        <textarea
+          name="message"
+          rows={4}
+          placeholder="Type your message..."
+          className="w-full p-2 rounded bg-white/20 text-cyan-300"
+          required
+        ></textarea>
+      </div>
+
+      <button
+        type="submit"
+        className="block mx-auto mt-4 px-4 py-3 border border-cyan-300 text-cyan-300 rounded-full hover:bg-cyan-800 hover:text-white transition active:bg-cyan-500 active:text-white focus:bg-cyan-400 focus:text-white"
+      >
+        Send Message
+      </button>
+
+      {status && (
+        <p className="text-center text-sm text-cyan-300 mt-2">{status}</p>
+      )}
+    </form>
 
           {/* Contact Info + Map */}
           <div className="space-y-6">
